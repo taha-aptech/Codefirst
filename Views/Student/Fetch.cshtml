@@ -1,0 +1,54 @@
+﻿@using Codefirst.Models;
+@model List<Student>
+
+<h2>Student List</h2>
+<div>
+    <button><a href="@Url.Action("Index", "student")">Add Student</a></button><br /><br />
+</div>
+<table border="2">
+    <thead>
+        <tr>
+            <th>Student ID</th>
+            <th>Student Name</th>
+            <th>Student Age</th>
+            <th>Student Batch</th>
+            <th>Student Email</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    @{
+        int counter = 1;
+    }
+
+    <tbody>
+        @foreach(var std in Model)
+        {
+            <tr>
+                <td>@counter</td>
+                <td>@std.name</td>
+                <td>@std.age</td>
+                <td>@std.batch</td>
+                <td>@std.email</td>
+
+                <td>
+                    <a href="@Url.Action("update", "student", new{id=std.id})">
+                        <button>
+                            Update
+                        </button>
+                    </a>
+
+                    <a href="@Url.Action("delete", "student", new{id=std.id})"
+                        onclick="return confirm('Are you sure you want to delete this student?');">
+                        <button>
+                            Delete
+                        </button>
+                    </a>
+                   
+                </td>
+            </tr>
+            counter++;
+        }
+    </tbody>
+</table>
+
+

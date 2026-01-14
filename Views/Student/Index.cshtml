@@ -1,0 +1,22 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<h1>Add Student</h1>
+<form method="post">
+    <input type="text" placeholder="Enter your name" name="name"/><br /><br />
+    <input type="number" placeholder="Enter your age" name="age" /><br /><br />
+    <input type="text" placeholder="Enter your batch" name="batch" /><br /><br />
+    <input type="email" placeholder="Enter your email" name="email" /><br /><br />
+    
+    <input type="submit" value="Add New Student" />
+</form>
+
+<br /><br />
+<a href="@Url.Action("Fetch", "student")">Aptech Student List</a>
+
+
+
+
+

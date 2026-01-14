@@ -1,0 +1,17 @@
+﻿@using Codefirst.Models;
+@model Student
+
+<h1>Update your details</h1>
+<form method="post">
+    <input type="text"  name="id" value="@Model.id" hidden /><br /><br />
+    <input type="text" placeholder="Enter your name" name="name" value="@Model.name" /><br /><br />
+    <input type="number" placeholder="Enter your age" name="age" value="@Model.age" /><br /><br />
+    <input type="text" placeholder="Enter your batch" name="batch" value="@Model.batch" /><br /><br />
+    <input type="email" placeholder="Enter your email" name="email" value="@Model.email" /><br /><br />
+
+    <input type="submit" value="Update" />
+</form>
+
+<br />
+<br />
+<a href="@Url.Action("Fetch", "student")">Aptech Student List</a>
